@@ -8,6 +8,7 @@ import {
   AddressGrid,
   type AddressGridPropsType,
 } from "../components/Address/AddressGrid.tsx";
+import { RowGap } from "../components/Table/RowGap.tsx";
 
 const firstName = "John";
 const lastName = "Doe";
@@ -42,6 +43,7 @@ const addresses: AddressGridPropsType = {
           lastName={lastName}
           avatarImage={avatarImage}
         />
+        <RowGap />
         <SingleHeaderRow>
           <AddressGrid {...addresses} />
         </SingleHeaderRow>
