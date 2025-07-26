@@ -1,10 +1,25 @@
 ---
 import "../styles/global.css";
 import avatarImage from "../../public/avatar.png";
-import Header from "../components/Header/Header.astro";
+import HeaderRow from "../components/Header/HeaderRow.astro";
+import Table from "../components/Table/Table.astro";
+import SingleHeaderRow from "../components/Table/SingleHeaderRow.astro";
+import {
+  AddressGrid,
+  type AddressGridPropsType,
+} from "../components/Address/AddressGrid.tsx";
 
 const firstName = "John";
 const lastName = "Doe";
+
+const addresses: AddressGridPropsType = {
+  mobile: { number: "555 555 5555", extension: "1" },
+  email: { address: "mail@mail.com" },
+  websiteMap: {
+    Github: "https://github.com/user/",
+    StackOverflow: "https://stackoverflow.com/users/1111111/",
+  },
+};
 ---
 
 <html lang="en">
@@ -20,10 +35,20 @@ const lastName = "Doe";
     <title>{firstName} {lastName} CV</title>
   </head>
   <body>
-    <Header
-      firstName={firstName}
-      lastName={lastName}
-      avatarImage={avatarImage}
-    />
+    <Table>
+      <Fragment slot="body">
+        <HeaderRow
+          firstName={firstName}
+          lastName={lastName}
+          avatarImage={avatarImage}
+        />
+        <SingleHeaderRow>
+          <AddressGrid {...addresses} />
+        </SingleHeaderRow>
+      </Fragment>
+      <SingleHeaderRow slot="foot">
+        <AddressGrid {...addresses} />
+      </SingleHeaderRow>
+    </Table>
   </body>
 </html>

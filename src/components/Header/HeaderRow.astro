@@ -1,0 +1,15 @@
+---
+const { firstName, lastName, avatarImage } = Astro.props;
+const fullName = `${firstName} ${lastName}`;
+---
+
+<tr>
+  <th>
+    <img src={avatarImage.src} alt={fullName} width="180" />
+  </th>
+  <th>
+    <span class="first-name">{firstName}</span>
+    <br />
+    <span class="last-name">{lastName}</span>
+  </th>
+</tr>
