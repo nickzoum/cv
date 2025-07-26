@@ -1,16 +1,29 @@
 ---
 import "../styles/global.css";
+import avatarImage from "../../public/avatar.png";
+import Header from "../components/Header/Header.astro";
+
+const firstName = "John";
+const lastName = "Doe";
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="icon"
+      type={`image/${avatarImage.format}`}
+      href={avatarImage.src}
+    />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
+    <title>{firstName} {lastName} CV</title>
   </head>
   <body>
-    <h1>Astro</h1>
+    <Header
+      firstName={firstName}
+      lastName={lastName}
+      avatarImage={avatarImage}
+    />
   </body>
 </html>
