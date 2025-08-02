@@ -1,9 +1,9 @@
 ---
-
+import { totalColumnWidth } from "./tableProperties";
 ---
 
 <tr>
-  <th colspan={2}>
+  <th colspan={totalColumnWidth}>
     <slot />
   </th>
 </tr>

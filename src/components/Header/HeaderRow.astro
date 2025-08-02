@@ -1,13 +1,15 @@
 ---
+import { totalColumnWidth } from "../Table/tableProperties";
+
 const { firstName, lastName, avatarImage } = Astro.props;
 const fullName = `${firstName} ${lastName}`;
 ---
 
 <tr>
-  <th>
+  <th colspan={totalColumnWidth / 2}>
     <img src={avatarImage.src} alt={fullName} width="180" />
   </th>
-  <th>
+  <th colspan={totalColumnWidth / 2}>
     <span class="first-name">{firstName}</span>
     <br />
     <span class="last-name">{lastName}</span>
