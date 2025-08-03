@@ -18,7 +18,7 @@ export function AddressGrid({
 }: AddressGridPropsType) {
   const websites = useMemo(
     () => Object.entries(websiteMap).map(([title, link]) => ({ title, link })),
-    [websiteMap]
+    [websiteMap],
   );
 
   return (
