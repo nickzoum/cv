@@ -9,8 +9,9 @@ import {
   type AddressGridPropsType,
 } from "../components/Address/AddressGrid.tsx";
 import { RowGap } from "../components/Table/RowGap.tsx";
-import type { Employment } from "../components/Table/types";
+import type { Education, Employment } from "../components/Table/types";
 import EmploymentSegment from "../components/Table/EmploymentSegment.astro";
+import EducationSegment from "../components/Table/EducationSegment.astro";
 
 const firstName = "John";
 const lastName = "Doe";
@@ -37,6 +38,25 @@ const employmentList: Array<Employment> = [
     employer: "Employer 1",
     position: "Short description of position 1",
     details: ["Responsibility 1", "Responsibility 2", "Some task"],
+  },
+];
+
+const educationList: Array<Education> = [
+  {
+    from: "May 2025",
+    to: "June 2025",
+    degree: "MEng in Software Engineering",
+    university: "University Name",
+    years: [
+      ["First Year", ["Course 1", "Course 2", "Project 1"]],
+      ["Last Year", ["Course 3", "Course 4", "Project 2"]],
+    ],
+  },
+  {
+    from: "April 2025",
+    to: "May 2025",
+    degree: "BEng in Software Engineering",
+    university: "University Name",
   },
 ];
 ---
@@ -67,6 +87,7 @@ const employmentList: Array<Employment> = [
         </SingleHeaderRow>
         <RowGap />
         <EmploymentSegment employmentList={employmentList} />
+        <EducationSegment educationList={educationList} />
       </Fragment>
       <SingleHeaderRow slot="foot">
         <AddressGrid {...addresses} />

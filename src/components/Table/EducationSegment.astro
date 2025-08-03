@@ -1,0 +1,47 @@
+---
+import SegmentHeaderRow from "./SegmentHeaderRow.astro";
+import SegmentInfoRow from "./SegmentInfoRow.astro";
+import type { Education } from "./types";
+
+const { educationList } = Astro.props as { educationList: Array<Education> };
+---
+
+<SegmentHeaderRow title="Education" />
+{
+  educationList.map((educationInfo) => (
+    <SegmentInfoRow>
+      <Fragment slot="info">
+        <div>{educationInfo.from}</div>
+        {educationInfo.to ? (
+          <Fragment>
+            <div>-</div>
+            <div>{educationInfo.to}</div>
+          </Fragment>
+        ) : (
+          <Fragment />
+        )}
+      </Fragment>
+      <Fragment slot="details">
+        <h3>
+          <strong>{educationInfo.degree}</strong>, {educationInfo.university}
+        </h3>
+        {educationInfo.years?.map(([yearName, yearInfo]) => (
+          <section>
+            <h5>
+              <strong>{yearName}</strong>
+            </h5>
+            {yearInfo ? (
+              <ul>
+                {yearInfo.map((detail) => (
+                  <li>{detail}</li>
+                ))}
+              </ul>
+            ) : (
+              <Fragment />
+            )}
+          </section>
+        ))}
+      </Fragment>
+    </SegmentInfoRow>
+  ))
+}
