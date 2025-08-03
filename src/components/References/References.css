@@ -1,0 +1,25 @@
+.reference-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.reference-grid__value {
+  line-height: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.reference-grid__address {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  color: #3873b3;
+}
+
+.reference-grid__address a {
+  text-decoration: underline;
+}
+
+.reference-grid__glue {
+  margin: auto;
+}

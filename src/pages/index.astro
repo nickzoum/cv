@@ -22,6 +22,7 @@ import ReferenceSegment from "../components/References/ReferenceSegment.astro";
 import "../components/Table/Table.css";
 import "../components/Address/Address.css";
 import "../components/Header/Header.css";
+import "../components/References/References.css";
 
 const firstName = "John";
 const lastName = "Doe";
@@ -132,6 +133,7 @@ const references: Array<Reference> = [
         </SegmentInfoRow>
         <RowGap />
         <ReferenceSegment references={references} />
+        <RowGap />
       </Fragment>
       <SingleHeaderRow slot="foot">
         <AddressGrid {...addresses} />
