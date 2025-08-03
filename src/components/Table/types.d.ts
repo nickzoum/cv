@@ -17,3 +17,11 @@ export type Education = {
   university: string;
   years?: Array<[YearName, Array<string>]>;
 };
+
+export type Reference = {
+  name: string;
+  position?: string;
+  organization?: string;
+  telephone: string;
+  email: string;
+};

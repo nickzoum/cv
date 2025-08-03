@@ -9,11 +9,16 @@ import {
   type AddressGridPropsType,
 } from "../components/Address/AddressGrid.tsx";
 import { RowGap } from "../components/Table/RowGap.tsx";
-import type { Education, Employment } from "../components/Table/types";
+import type {
+  Education,
+  Employment,
+  Reference,
+} from "../components/Table/types";
 import EmploymentSegment from "../components/Table/EmploymentSegment.astro";
 import EducationSegment from "../components/Table/EducationSegment.astro";
 import SegmentHeaderRow from "../components/Table/SegmentHeaderRow.astro";
 import SegmentInfoRow from "../components/Table/SegmentInfoRow.astro";
+import ReferenceSegment from "../components/Table/ReferenceSegment.astro";
 
 const firstName = "John";
 const lastName = "Doe";
@@ -61,6 +66,22 @@ const educationList: Array<Education> = [
     university: "University Name",
   },
 ];
+
+const references: Array<Reference> = [
+  {
+    name: "Ref 1",
+    organization: "Org",
+    position: "CEO",
+    telephone: "+1 555 5555",
+    email: "email@email.com",
+  },
+  {
+    name: "Ref 2",
+    organization: "Org 2",
+    telephone: "+1 555 5556",
+    email: "email2@email.com",
+  },
+];
 ---
 
 <html lang="en">
@@ -106,6 +127,8 @@ const educationList: Array<Education> = [
           <h4 slot="info">English</h4>
           <p slot="details">Level 5</p>
         </SegmentInfoRow>
+        <RowGap />
+        <ReferenceSegment references={references} />
       </Fragment>
       <SingleHeaderRow slot="foot">
         <AddressGrid {...addresses} />

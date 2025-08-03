@@ -1,0 +1,44 @@
+---
+import SegmentHeaderRow from "./SegmentHeaderRow.astro";
+import { totalColumnWidth } from "./tableProperties";
+import type { Reference } from "./types";
+
+const { references } = Astro.props as { references: Array<Reference> };
+---
+
+<SegmentHeaderRow title="References" />
+<tr>
+  <td colspan={totalColumnWidth}>
+    {
+      references.map((referenceInfo) => (
+        <section>
+          <span>{referenceInfo.name}</span>
+          {referenceInfo.position ? (
+            <span>{referenceInfo.position}</span>
+          ) : (
+            <Fragment />
+          )}
+          {referenceInfo.organization ? (
+            <span>{referenceInfo.organization}</span>
+          ) : (
+            <Fragment />
+          )}
+          <address>
+            <label>
+              Tel:
+              <a href={`tel:${referenceInfo.telephone}`}>
+                {referenceInfo.telephone}
+              </a>
+            </label>
+            <label>
+              Email:
+              <a href={`mailto:${referenceInfo.email}`}>
+                {referenceInfo.email}
+              </a>
+            </label>
+          </address>
+        </section>
+      ))
+    }
+  </td>
+</tr>
