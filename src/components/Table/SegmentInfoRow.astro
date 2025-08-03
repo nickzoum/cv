@@ -3,10 +3,10 @@ import { infoColumnWidth, detailColumnWidth } from "./tableProperties";
 ---
 
 <tr>
-  <td colspan={infoColumnWidth}>
+  <td colspan={infoColumnWidth} class="info-row__info">
     <slot name="info" />
   </td>
-  <td colspan={detailColumnWidth}>
+  <td colspan={detailColumnWidth} class="info-row__details">
     <slot name="details" />
   </td>
 </tr>

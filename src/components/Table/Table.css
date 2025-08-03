@@ -1,0 +1,48 @@
+.page-table {
+  margin: 0 4vw;
+  width: calc(100% - 8vw);
+}
+
+.header-row__filler {
+  background-color: #3873b3;
+  height: 1.25rem;
+}
+
+.header-row__title {
+  padding-inline-start: 1ch;
+  color: #3873b3;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.info-row__info {
+  vertical-align: text-top;
+  text-align: end;
+}
+
+.info-row__details {
+  vertical-align: text-top;
+  padding-inline-start: 1ch;
+  text-align: start;
+}
+
+.info-row__info__group {
+  display: inline-flex;
+  flex-direction: column;
+  & > * {
+    text-align: center;
+    display: inline;
+  }
+}
+
+ul {
+  padding-left: 3ch;
+}
+
+ul > li {
+  list-style: disc;
+}
+
+.gap {
+  height: 1rem;
+}

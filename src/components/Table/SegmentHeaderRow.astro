@@ -4,9 +4,9 @@ import { detailColumnWidth, infoColumnWidth } from "./tableProperties";
 const { title } = Astro.props;
 ---
 
-<tr class="header-row">
+<tr>
   <td colspan={infoColumnWidth}>
-    <div></div>
+    <div class="header-row__filler"></div>
   </td>
-  <td colspan={detailColumnWidth}>{title}</td>
+  <td colspan={detailColumnWidth} class="header-row__title">{title}</td>
 </tr>

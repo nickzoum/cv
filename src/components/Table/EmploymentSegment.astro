@@ -10,7 +10,7 @@ const { employmentList } = Astro.props as { employmentList: Array<Employment> };
 {
   employmentList.map((employmentInfo) => (
     <SegmentInfoRow>
-      <Fragment slot="info">
+      <section slot="info" class="info-row__info__group">
         <div>{employmentInfo.from}</div>
         {employmentInfo.to ? (
           <Fragment>
@@ -20,7 +20,7 @@ const { employmentList } = Astro.props as { employmentList: Array<Employment> };
         ) : (
           <Fragment />
         )}
-      </Fragment>
+      </section>
       <Fragment slot="details">
         <h3>
           <strong>{employmentInfo.employer}</strong>
