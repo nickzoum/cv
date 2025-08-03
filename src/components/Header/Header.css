@@ -1,0 +1,14 @@
+.header__image {
+  filter: drop-shadow(0.125rem 0.125rem 0.5rem #000000);
+}
+
+.header__first-name {
+  color: #b9b9b9;
+  font-size: 2.4rem;
+}
+
+.header__last-name {
+  color: #737373;
+  font-size: 2.8rem;
+  padding-inline-start: 1.5ch;
+}

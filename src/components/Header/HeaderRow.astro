@@ -7,11 +7,16 @@ const fullName = `${firstName} ${lastName}`;
 
 <tr>
   <th colspan={totalColumnWidth / 2}>
-    <img src={avatarImage.src} alt={fullName} width="180" />
+    <img
+      src={avatarImage.src}
+      alt={fullName}
+      width="180"
+      class="header__image"
+    />
   </th>
   <th colspan={totalColumnWidth / 2}>
-    <span class="first-name">{firstName}</span>
+    <span class="header__first-name">{firstName}</span>
     <br />
-    <span class="last-name">{lastName}</span>
+    <span class="header__last-name">{lastName}</span>
   </th>
 </tr>
