@@ -12,6 +12,8 @@ import { RowGap } from "../components/Table/RowGap.tsx";
 import type { Education, Employment } from "../components/Table/types";
 import EmploymentSegment from "../components/Table/EmploymentSegment.astro";
 import EducationSegment from "../components/Table/EducationSegment.astro";
+import SegmentHeaderRow from "../components/Table/SegmentHeaderRow.astro";
+import SegmentInfoRow from "../components/Table/SegmentInfoRow.astro";
 
 const firstName = "John";
 const lastName = "Doe";
@@ -88,6 +90,22 @@ const educationList: Array<Education> = [
         <RowGap />
         <EmploymentSegment employmentList={employmentList} />
         <EducationSegment educationList={educationList} />
+        <RowGap />
+        <SegmentHeaderRow title="Other skills" />
+        <SegmentInfoRow>
+          <h4 slot="info">Area 1</h4>
+          <p slot="details">Skill 1, Skill 2, Skill 3</p>
+        </SegmentInfoRow>
+        <SegmentInfoRow>
+          <h4 slot="info">Area 2</h4>
+          <p slot="details">Skill 4, Skill 5</p>
+        </SegmentInfoRow>
+        <RowGap />
+        <SegmentHeaderRow title="Languages" />
+        <SegmentInfoRow>
+          <h4 slot="info">English</h4>
+          <p slot="details">Level 5</p>
+        </SegmentInfoRow>
       </Fragment>
       <SingleHeaderRow slot="foot">
         <AddressGrid {...addresses} />
