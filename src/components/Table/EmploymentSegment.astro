@@ -1,0 +1,37 @@
+---
+import SegmentHeaderRow from "./SegmentHeaderRow.astro";
+import SegmentInfoRow from "./SegmentInfoRow.astro";
+import type { Employment } from "./types";
+
+const { employmentList } = Astro.props as { employmentList: Array<Employment> };
+---
+
+<SegmentHeaderRow title="Employment" />
+{
+  employmentList.map((employmentInfo) => (
+    <SegmentInfoRow>
+      <Fragment slot="info">
+        <div>{employmentInfo.from}</div>
+        {employmentInfo.to ? (
+          <Fragment>
+            <div>-</div>
+            <div>{employmentInfo.to}</div>
+          </Fragment>
+        ) : (
+          <Fragment />
+        )}
+      </Fragment>
+      <Fragment slot="details">
+        <h3>
+          <strong>{employmentInfo.employer}</strong>
+        </h3>
+        <h5>{employmentInfo.details}</h5>
+        <ul>
+          {employmentInfo.details?.map((detail) => (
+            <li>{detail}</li>
+          ))}
+        </ul>
+      </Fragment>
+    </SegmentInfoRow>
+  ))
+}

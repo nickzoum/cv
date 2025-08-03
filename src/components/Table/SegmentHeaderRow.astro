@@ -1,0 +1,12 @@
+---
+import { detailColumnWidth, infoColumnWidth } from "./tableProperties";
+
+const { title } = Astro.props;
+---
+
+<tr class="header-row">
+  <td colspan={infoColumnWidth}>
+    <div></div>
+  </td>
+  <td colspan={detailColumnWidth}>{title}</td>
+</tr>

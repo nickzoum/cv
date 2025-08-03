@@ -1,0 +1,12 @@
+---
+import { infoColumnWidth, detailColumnWidth } from "./tableProperties";
+---
+
+<tr>
+  <td colspan={infoColumnWidth}>
+    <slot name="info" />
+  </td>
+  <td colspan={detailColumnWidth}>
+    <slot name="details" />
+  </td>
+</tr>
