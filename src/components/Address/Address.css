@@ -1,0 +1,21 @@
+.address-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  font-weight: normal;
+}
+
+.address-grid__separator::before {
+  color: #b9b9b9;
+  content: "/";
+}
+
+.address-grid__value {
+  text-align: start;
+  font-weight: normal;
+  font-size: 1rem;
+  color: #3873b3;
+}
+
+.address-grid a {
+  text-decoration: underline;
+}

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
 
 export type AddressGridPropsType = {
   mobile: {
@@ -22,19 +22,27 @@ export function AddressGrid({
   );
 
   return (
-    <address>
+    <address className="address-grid">
       <AddressValue
         label="Mobile"
         link={`tel:+${mobile.extension}${mobile.number}`}
         text={`(+${mobile.extension})${mobile.number}`}
       />
+      <span className="address-grid__separator"></span>
       <AddressValue
         label="Email"
         link={`mailto:${email.address}`}
         text={email.address}
       />
-      {websites.map(({ title, link }) => (
-        <AddressValue label={title} link={link} text={link} key={title} />
+      {websites.map(({ title, link }, index) => (
+        <Fragment key={title}>
+          {index % 2 === 1 ? (
+            <span className="address-grid__separator"></span>
+          ) : (
+            <></>
+          )}
+          <AddressValue label={title} link={link} text={link} key={title} />
+        </Fragment>
       ))}
     </address>
   );
@@ -48,9 +56,9 @@ type AddressValuePropsType = {
 
 function AddressValue({ label, link, text }: AddressValuePropsType) {
   return (
-    <p>
+    <p className="address-grid__value">
       {label}:
-      <a href={link} rel="me">
+      <a href={link} rel="me" className="pl-2">
         {text}
       </a>
     </p>
